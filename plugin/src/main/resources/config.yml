@@ -1,8 +1,25 @@
 # Après une modification : /fk reload
 # Couleurs : & suivi d'un code (&6 or, &c rouge, &a vert, &7 gris, &l gras)
 
-#prefixe: "&6[FK] &r"
-prefixe: "&b[TEST] &r"
+prefixe: "&6[FK] &r"
+
+# L'identifiant (rouge, bleu...) est celui utilisé dans les commandes.
+# Ne pas le changer en cours de partie : les joueurs et les bases y sont rattachés.
+# Couleurs possibles : RED, BLUE, GREEN, YELLOW, AQUA, GOLD, WHITE, GRAY, LIGHT_PURPLE,
+# DARK_RED, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_PURPLE, DARK_GRAY, BLACK
+equipes:
+  rouge:
+    nom: Rouge
+    couleur: RED
+  bleu:
+    nom: Bleu
+    couleur: BLUE
+  vert:
+    nom: Vert
+    couleur: GREEN
+  jaune:
+    nom: Jaune
+    couleur: YELLOW
 
 # Jour FK à partir duquel chaque phase est active
 jours:
@@ -25,13 +42,72 @@ potions:
   # Niveau maximum par type, tout ce qui n'est pas listé est interdit
   autorisees:
     SPEED: 1
+  # Seuls ingrédients acceptés dans un alambic
+  # (SULPHUR = poudre à canon, pour les versions jetables)
+  ingredients: [NETHER_STALK, SUGAR, REDSTONE, SULPHUR]
 
 pomme-de-notch: false
 
+# Les mots entre accolades sont remplacés par le plugin
 messages:
   aide-titre: "&eCommandes disponibles :"
   aide-ligne: "&e{usage} &7- {description}"
   commande-inconnue: "&cCommande inconnue : {commande}. Tape /fk aide."
+  usage: "&cUtilisation : {usage}"
   pas-la-permission: "&cTu n'as pas la permission."
+  joueur-requis: "&cCette commande doit être tapée en jeu."
   reload-ok: "&aConfiguration rechargée."
   reload-erreur: "&cconfig.yml contient une erreur, l'ancienne configuration est conservée. Détail dans la console."
+
+  joueur-inconnu: "&cJoueur inconnu : {joueur}. Il doit s'être connecté au moins une fois."
+  equipe-inconnue: "&cÉquipe inconnue : {equipe}. Équipes : {equipes}"
+  equipe-attribuee: "&a{joueur} rejoint l'équipe {equipe}&a."
+  equipe-recue: "&aTu es dans l'équipe {equipe}&a."
+  equipe-retiree: "&a{joueur} n'a plus d'équipe."
+  equipe-ligne: "{equipe} &7({nombre}) : &f{joueurs}"
+
+  coin: "&aCoin {numero} : {position}"
+  selection-incomplete: "&cSélectionne d'abord 2 coins dans le même monde, en créatif avec une hache en bois."
+  base-definie: "&aBase {equipe}&a : {zone}"
+  base-chevauche: "&cCette zone chevauche la base {equipe}&c."
+  base-ligne: "{equipe} &7: base &f{zone}&7, spawn &f{spawn}"
+  base-non-definie: "&cL'équipe {equipe}&c n'a pas de {element}."
+  spawn-defini: "&aSpawn {equipe}&a défini ici."
+  spawn-hors-base: "&eAttention, ce spawn est en dehors de la base {equipe}&e."
+
+  deja-lancee: "&cLa partie est déjà lancée."
+  pas-lancee: "&cLa partie n'est pas en cours."
+  pas-en-pause: "&cLa partie n'est pas en pause."
+  aucun-joueur: "&cAucun joueur connecté n'a d'équipe : /fk team set <joueur> <equipe>"
+  equipes-incompletes: "&cBase ou spawn manquant pour : {equipes}"
+  joueurs-sans-equipe: "&eJoueurs connectés sans équipe : {joueurs}"
+  partie-lancee: "&aLa partie commence, bonne chance !"
+  partie-arretee: "&cLa partie est arrêtée."
+  partie-pause: "&eLa partie est en pause."
+  partie-reprise: "&aLa partie reprend."
+  jour-invalide: "&cLe jour doit être un nombre entre 1 et 1000."
+
+  nouveau-jour: "&6Jour {jour}"
+  phase-pvp: "&cLe PvP est activé."
+  phase-nether: "&cLe Nether est ouvert."
+  phase-assaut: "&cL'assaut commence : la TNT peut être posée hors de sa base."
+  phase-end: "&cL'End est ouvert."
+  infos-titre: "&eJour {jour} - {phase}"
+  infos-ligne: "&7Jour {jour} : &f{phase}"
+
+  pvp-interdit: "&cLe PvP commence au jour {jour}."
+  casser-interdit: "&cTu ne peux pas casser de blocs dans la base {equipe}&c."
+  poser-interdit-base: "&cTu ne peux pas poser ça dans la base {equipe}&c."
+  poser-interdit-neutre: "&cTu ne peux pas poser ça hors de ta base."
+  tnt-interdite: "&cLa TNT hors de sa base est autorisée à partir du jour {jour}."
+  interagir-interdit: "&cTu ne peux pas utiliser ça dans la base {equipe}&c."
+  dimension-fermee: "&c{phase} ouvre au jour {jour}."
+
+  enchantement-plafonne: "&eEnchantement réduit au maximum autorisé."
+  enchantement-interdit: "&cCet enchantement dépasse la limite autorisée."
+  potion-interdite: "&cCette potion est interdite."
+  brassage-interdit: "&cCet ingrédient est interdit dans l'alambic."
+  notch-interdite: "&cLa pomme de Notch est désactivée."
+
+  mort-tue: "{victime} &7a été tué par {tueur}"
+  mort-seul: "{victime} &7est mort"
