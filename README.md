@@ -1,6 +1,13 @@
 # Fallen Kingdoms
 
-Plugin Fallen Kingdoms pour Spigot 1.8.8 (Java 8).
+Plugin Minecraft pour Spigot 1.8.8 (Java 8).
+
+Fallen Kingdoms est un mode de jeu par équipes. Chaque équipe construit et fortifie sa base, puis
+cherche la salle des coffres cachée dans la base ennemie. Les possibilités s'ouvrent au fil des
+jours : d'abord la préparation, puis le PvP, le Nether, l'assaut à la TNT et enfin l'End.
+
+Le plugin gère les équipes, les bases protégées, le compteur de jours et les limites d'équipement.
+La carte et la désignation du vainqueur restent à la charge des organisateurs.
 
 ## Commandes
 
