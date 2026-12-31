@@ -1,6 +1,6 @@
 # FK — Plugin Fallen Kingdoms (Minecraft 1.8)
 
-Contexte de reprise de session. Etapes 0 et 1 faites. Ce fichier contient les regles
+Contexte de reprise de session. Toutes les etapes sont faites. Ce fichier contient les regles
 decidees avec l'utilisateur et le plan de construction.
 
 ## Contraintes techniques
@@ -34,7 +34,8 @@ decidees avec l'utilisateur et le plan de construction.
 |-------------------|--------|----------------------------------------|
 | Sa propre base    | oui    | oui                                    |
 | Base ennemie      | non    | **TNT uniquement**, a partir du jour 6  |
-| Terrain neutre    | oui    | **non** (a reconfirmer)                 |
+| Terrain neutre    | oui    | **TNT uniquement**, a partir du jour 6  |
+| Nether / End      | oui    | oui                                     |
 
 - Les **explosions TNT/creeper cassent les blocs normalement** -> seule maniere d'entrer chez l'ennemi
 - **Briquet et seau de lave autorises** (pour allumer la TNT)
@@ -73,14 +74,16 @@ decidees avec l'utilisateur et le plan de construction.
 ### Format
 - **Une seule partie** supportee par le plugin (pas d'enchainement)
 
-## Questions encore ouvertes
+## Decisions prises
 
-1. **Pose de blocs en terrain neutre** : confirme-t-on qu'elle est interdite ? (donc pas de pont,
-   pas de tour de cobble hors base)
-2. **Coffres d'equipe** : le plugin ne fait rien (annonce manuelle des joueurs) ou semi-auto
-   (`/fk setcoffre` + broadcast quand un ennemi l'ouvre) ?
-3. **Avant le jour 3** : les joueurs peuvent-ils sortir de leur base librement pour miner/explorer ?
-4. **Jour 6 (assaut)** : debloque uniquement la pose de TNT chez l'ennemi, ou autre chose ?
+1. Terrain neutre : pose interdite, sauf TNT a partir du jour 6. Pose libre dans le Nether et l'End.
+2. Coffres d'equipe : le plugin ne fait rien, les joueurs annoncent.
+3. Avant le jour 3, les joueurs sortent librement de leur base.
+4. Jour 6 : debloque uniquement la pose de TNT hors de sa base.
+5. Un op en creatif ignore les regles, pour construire et administrer.
+6. Le feu ne detruit pas les blocs d'une base : seules les explosions ouvrent un mur.
+7. Table d'enchantement : le niveau est reduit au maximum autorise. Enclume : le resultat est refuse.
+8. Le compteur de jours ne recule jamais tout seul, meme apres un `/time set`.
 
 ## Building plan
 
@@ -163,12 +166,12 @@ outils admin.
 
 - [x] Etape 0 — Environnement
 - [x] Etape 1 — Socle
-- [ ] Etape 2 — Equipes
-- [ ] Etape 3 — Regions de base
-- [ ] Etape 4 — Spawns & lancement
-- [ ] Etape 5 — Compteur de jours & scoreboard
-- [ ] Etape 6 — Phases
-- [ ] Etape 7 — Protections
-- [ ] Etape 8 — Nether / End
-- [ ] Etape 9 — Nerfs
-- [ ] Etape 10 — Finitions
+- [x] Etape 2 — Equipes
+- [x] Etape 3 — Regions de base
+- [x] Etape 4 — Spawns & lancement
+- [x] Etape 5 — Compteur de jours & scoreboard
+- [x] Etape 6 — Phases
+- [x] Etape 7 — Protections
+- [x] Etape 8 — Nether / End
+- [x] Etape 9 — Nerfs
+- [x] Etape 10 — Finitions
