@@ -76,7 +76,7 @@ La hauteur des 2 coins ne compte pas : la base va du fond du monde au ciel.
 - [ ] `/fk setday 4` : le portail du Nether repousse avec un message
 - [ ] `/fk setday 5` : on passe
 - [ ] Dans le Nether, on peut poser des blocs librement
-- [ ] Toujours dans le Nether, `/fk setday 4` : retour automatique à la base
+- [ ] Toujours dans le Nether, `/fk setday 4` : retour automatique à ton lit, sinon au spawn du monde
 - [ ] `/fk setday 7` puis `/fk setday 8` : même test avec un portail de l'End
 
 ## 7. Nerfs
@@ -91,7 +91,7 @@ La hauteur des 2 coins ne compte pas : la base va du fond du monde au ciel.
 
 ## 8. Mort et lit
 
-- [ ] Mourir sans lit : réapparition au spawn de l'équipe, le stuff est tombé
+- [ ] Mourir sans lit : réapparition au spawn du monde, le stuff est tombé
 - [ ] Dormir dans un lit puis mourir : réapparition au lit
 
 ## 9. Pause et changement d'équipe

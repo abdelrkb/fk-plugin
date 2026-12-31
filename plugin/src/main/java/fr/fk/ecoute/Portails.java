@@ -1,6 +1,5 @@
 package fr.fk.ecoute;
 
-import fr.fk.Equipe;
 import fr.fk.FallenKingdoms;
 import fr.fk.Partie;
 import fr.fk.Phase;
@@ -82,9 +81,8 @@ public class Portails implements Listener {
     }
 
     private Location retour(Player joueur) {
-        Equipe equipe = plugin.equipeDe(joueur);
-        Location spawn = equipe == null ? null : plugin.getDeroulement().spawnDe(equipe.getId());
-        return spawn == null ? plugin.getDeroulement().monde().getSpawnLocation() : spawn;
+        Location lit = joueur.getBedSpawnLocation();
+        return lit == null ? plugin.getDeroulement().monde().getSpawnLocation() : lit;
     }
 
     private boolean estFermee(Phase phase, Player joueur) {

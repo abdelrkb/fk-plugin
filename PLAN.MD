@@ -50,7 +50,7 @@ decidees avec l'utilisateur et le plan de construction.
   le reste des joueurs s'arrange. **Geste manuel de l'admin** (`/fk pause` + reaffectation)
 
 ### Mort
-- Respawn au lit (fallback : spawn d'equipe si pas de lit)
+- Respawn normal de Minecraft : au lit, sinon au spawn du monde. Le spawn d'equipe ne sert qu'au `/fk start`
 - Mort Minecraft classique, le stuff drop
 - Pas de mort definitive
 
@@ -158,10 +158,10 @@ Caps d'enchantement, potions (sauf Speed I), pomme de Notch.
 aucun effet + message. Craft pomme de Notch -> impossible.
 
 ### Etape 10 — Finitions
-Respawn au lit avec fallback, messages de mort, `/fk infos` (planning des jours), tab list,
+Respawn normal de Minecraft, messages de mort, `/fk infos` (planning des jours), tab list,
 outils admin.
 
-**Test :** mourir sans lit -> spawn de base. Avec lit -> au lit.
+**Test :** mourir sans lit -> spawn du monde. Avec lit -> au lit.
 
 ## Etat d'avancement
 

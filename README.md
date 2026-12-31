@@ -41,7 +41,7 @@ Le joueur doit s'être connecté au serveur au moins une fois.
 | Commande | Effet |
 |---|---|
 | `/fk setbase <equipe>` | Définit la base avec les 2 coins sélectionnés (en jeu) |
-| `/fk setspawn <equipe>` | Place le spawn de l'équipe à ta position (en jeu) |
+| `/fk setspawn <equipe>` | Place à ta position le point de départ de l'équipe pour `/fk start` (en jeu) |
 | `/fk base list` | Coordonnées des bases et des spawns |
 | `/fk base voir <equipe>` | Montre le contour de la base en flammes pendant 10 secondes (en jeu) |
 | `/fk base tp <equipe>` | Te téléporte au spawn de l'équipe (en jeu) |
@@ -61,6 +61,9 @@ et clic droit sur le coin opposé. La hauteur ne compte pas, la base va du fond 
 | `/fk reload` | Recharge `plugins/FK/config.yml` |
 
 `/fk start` exige une base et un spawn pour chaque équipe qui a des joueurs.
+
+Après une mort, la réapparition est celle de Minecraft : au lit, sinon au spawn du monde
+(`/setworldspawn` pour le déplacer).
 
 ## Préparer une partie
 

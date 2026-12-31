@@ -39,6 +39,9 @@ class Scenario:
                      f'tp en {x} {y} {z}')
         time.sleep(.15)
 
+    def au_spawn_du_monde(self, bot):
+        return bot.dimension == 0 and abs(bot.pos[0] - 15.5) < 1 and abs(bot.pos[2] - 15.5) < 1
+
     def donner(self, bot, objet, nombre=1, degats=0, nbt=''):
         self.s.cmd(f'minecraft:clear {bot.nom}')
         bot.attendre(lambda: not bot.inventaire.get(36), 'main vide')
@@ -282,6 +285,7 @@ class Partie(Scenario):
         self.s.cmd('fill 21 4 1 29 8 9 air')
 
     def test_11_interactions(self):
+        self.s.cmd('minecraft:kill @e[type=Item]')
         self.s.cmd('setblock 24 4 3 chest')
         self.s.cmd('setblock 26 4 3 lever 5')
         self.s.cmd('setblock 27 4 3 crafting_table')
@@ -305,6 +309,7 @@ class Partie(Scenario):
         self.s.cmd('setblock 27 4 6 bed 0')
         self.s.cmd('setblock 27 4 7 bed 8')
         self.s.bloc(27, 4, 7, 'bed')
+        vrai(not self.r1.inventaire.get(36), 'la main devrait être vide')
         self.r1.oublier()
         self.r1.cliquer(27, 4, 6)
         self.r1.attend_chat('utiliser ça dans la base Bleu')
@@ -348,7 +353,8 @@ class Partie(Scenario):
         self.b1.attend_chat('Rouge1 est mort')
         self.r1.attendre(lambda: self.r1.vie <= 0, 'mort')
         self.r1.reapparaitre()
-        self.r1.attendre(lambda: self.r1.vie == 20 and abs(self.r1.pos[0] - 5.5) < .1, 'réapparition à la base')
+        self.r1.attendre(lambda: self.r1.vie == 20 and self.au_spawn_du_monde(self.r1), 'réapparition naturelle')
+        self.tp(self.r1, 5.5, 4, 5.5)
         self.tp(self.b1, 6.5, 4, 5.5)
         self.donner(self.b1, 'diamond_sword', 1, 0, '{ench:[{id:16s,lvl:200s}]}')
         time.sleep(3)
@@ -459,7 +465,7 @@ class DimensionsEtNerfs(Scenario):
 
     def test_05_expulsion(self):
         self.jour(4)
-        self.r1.attendre(lambda: self.r1.dimension == 0 and abs(self.r1.pos[0] - 5.5) < .1, 'retour à la base')
+        self.r1.attendre(lambda: self.au_spawn_du_monde(self.r1), 'retour au spawn du monde')
 
     def test_06_end(self):
         self.jour(7)
@@ -475,7 +481,7 @@ class DimensionsEtNerfs(Scenario):
         self.s.cmd('minecraft:tp Rouge1 45.5 5.2 45.5')
         self.r1.attendre(lambda: self.r1.dimension == 1, "entrer dans l'End", 20)
         self.jour(7)
-        self.r1.attendre(lambda: self.r1.dimension == 0 and abs(self.r1.pos[0] - 5.5) < .1, "retour de l'End")
+        self.r1.attendre(lambda: self.au_spawn_du_monde(self.r1), "retour de l'End")
 
     def enclume(self, objet, livre):
         self.s.cmd('setblock 7 4 7 anvil')
