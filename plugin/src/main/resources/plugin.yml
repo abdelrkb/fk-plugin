@@ -1,0 +1,12 @@
+name: FK
+version: ${project.version}
+main: fr.fk.FallenKingdoms
+description: Fallen Kingdoms
+commands:
+  fk:
+    description: Commande principale du Fallen Kingdoms
+    usage: /fk aide
+permissions:
+  fk.admin:
+    description: Configurer et piloter la partie
+    default: op

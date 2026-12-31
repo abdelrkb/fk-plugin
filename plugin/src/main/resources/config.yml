@@ -1,0 +1,37 @@
+# Après une modification : /fk reload
+# Couleurs : & suivi d'un code (&6 or, &c rouge, &a vert, &7 gris, &l gras)
+
+#prefixe: "&6[FK] &r"
+prefixe: "&b[TEST] &r"
+
+# Jour FK à partir duquel chaque phase est active
+jours:
+  pvp: 3
+  nether: 5
+  assaut: 6
+  end: 8
+
+# Niveau maximum des enchantements (0 = interdit)
+enchantements:
+  protection:
+    fer: 3
+    diamant: 2
+  tranchant:
+    fer: 4
+    diamant: 3
+  fire-aspect: 0
+
+potions:
+  # Niveau maximum par type, tout ce qui n'est pas listé est interdit
+  autorisees:
+    SPEED: 1
+
+pomme-de-notch: false
+
+messages:
+  aide-titre: "&eCommandes disponibles :"
+  aide-ligne: "&e{usage} &7- {description}"
+  commande-inconnue: "&cCommande inconnue : {commande}. Tape /fk aide."
+  pas-la-permission: "&cTu n'as pas la permission."
+  reload-ok: "&aConfiguration rechargée."
+  reload-erreur: "&cconfig.yml contient une erreur, l'ancienne configuration est conservée. Détail dans la console."

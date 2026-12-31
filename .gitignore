@@ -1,0 +1,7 @@
+/tools/
+/server/*
+!/server/start.bat
+target/
+.vscode/
+.idea/
+*.iml
