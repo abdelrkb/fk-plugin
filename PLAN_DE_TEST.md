@@ -30,15 +30,16 @@ Tu peux être Admin et Rouge1 avec le même compte.
 
 En créatif, avec une **hache en bois** :
 
-- [ ] Clic gauche sur un coin bas de la base : « Coin 1 »
-- [ ] Clic droit sur le coin haut opposé : « Coin 2 »
-- [ ] `/fk setbase rouge` : la zone s'affiche, des flammes dessinent ses arêtes pendant 10 secondes
+- [ ] Clic gauche sur un coin de la base : « Coin 1 »
+- [ ] Clic droit sur le coin opposé : « Coin 2 »
+- [ ] `/fk setbase rouge` : la zone s'affiche, des flammes dessinent son contour pendant 10 secondes
 - [ ] Va au centre de la base, `/fk setspawn rouge`
 - [ ] Recommence pour `bleu`
 - [ ] `/fk base list` : les coordonnées des deux bases
 
-La base est exactement la boîte entre les 2 coins, **hauteur comprise**. Prends un coin sous le sol
-et l'autre au-dessus du toit, sinon le sous-sol et le ciel comptent comme terrain neutre.
+La hauteur des 2 coins ne compte pas : la base va du fond du monde au ciel.
+
+- [ ] En survie, Rouge1 pose un bloc tout en haut d'une tour et sous terre dans sa base : autorisé
 
 ## 3. Lancement et jours
 
@@ -64,7 +65,8 @@ et l'autre au-dessus du toit, sinon le sous-sol et le ciel comptent comme terrai
 | Briquet, seau de lave | [ ] oui | [ ] oui | [ ] oui |
 | Seau d'eau | [ ] oui | [ ] refusé | [ ] refusé |
 | Ouvrir un coffre | [ ] oui | [ ] oui | [ ] oui |
-| Porte, levier, four, établi | [ ] oui | [ ] oui | [ ] refusé |
+| Porte, levier, four, établi | [ ] oui | [ ] oui | [ ] oui |
+| Dormir dans un lit | [ ] oui | [ ] oui | [ ] refusé |
 
 - [ ] Jour 6 : TNT posée contre le mur bleu puis allumée au briquet, le mur est troué et on entre
 - [ ] Un mur en bois de la base bleue ne part pas en fumée quand on y met le feu

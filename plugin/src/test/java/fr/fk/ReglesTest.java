@@ -65,9 +65,16 @@ public class ReglesTest {
         assertTrue(Regles.peutInteragir(Material.CHEST, "rouge", "bleu"));
         assertTrue(Regles.peutInteragir(Material.TRAPPED_CHEST, "rouge", "bleu"));
         assertTrue(Regles.peutInteragir(Material.TNT, "rouge", "bleu"));
-        assertFalse(Regles.peutInteragir(Material.WOODEN_DOOR, "rouge", "bleu"));
-        assertFalse(Regles.peutInteragir(Material.LEVER, "rouge", "bleu"));
-        assertTrue(Regles.peutInteragir(Material.WOODEN_DOOR, "rouge", "rouge"));
-        assertTrue(Regles.peutInteragir(Material.WOODEN_DOOR, "rouge", null));
+        assertTrue(Regles.peutInteragir(Material.WOODEN_DOOR, "rouge", "bleu"));
+        assertTrue(Regles.peutInteragir(Material.LEVER, "rouge", "bleu"));
+        assertTrue(Regles.peutInteragir(Material.FURNACE, "rouge", "bleu"));
+    }
+
+    @Test
+    public void litEtLabourEnnemis() {
+        assertFalse(Regles.peutInteragir(Material.BED_BLOCK, "rouge", "bleu"));
+        assertFalse(Regles.peutInteragir(Material.SOIL, "rouge", "bleu"));
+        assertTrue(Regles.peutInteragir(Material.BED_BLOCK, "rouge", "rouge"));
+        assertTrue(Regles.peutInteragir(Material.BED_BLOCK, "rouge", null));
     }
 }

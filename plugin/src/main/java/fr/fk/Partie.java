@@ -126,9 +126,9 @@ public class Partie {
         spawns.put(equipe, spawn);
     }
 
-    public String baseEn(String monde, int x, int y, int z) {
+    public String baseEn(String monde, int x, int z) {
         for (Map.Entry<String, Zone> entree : zones.entrySet()) {
-            if (entree.getValue().contient(monde, x, y, z)) {
+            if (entree.getValue().contient(monde, x, z)) {
                 return entree.getKey();
             }
         }

@@ -109,5 +109,5 @@ messages:
   brassage-interdit: "&cCet ingrédient est interdit dans l'alambic."
   notch-interdite: "&cLa pomme de Notch est désactivée."
 
-  mort-tue: "{victime} &7a été tué par {tueur}"
+  mort-tue: "{victime} &7a été lapidé par {tueur}"
   mort-seul: "{victime} &7est mort"

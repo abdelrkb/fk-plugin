@@ -53,7 +53,7 @@ public class Selection implements Listener {
             return null;
         }
         return new Zone(choix[0].getWorld().getName(),
-                choix[0].getBlockX(), choix[0].getBlockY(), choix[0].getBlockZ(),
-                choix[1].getBlockX(), choix[1].getBlockY(), choix[1].getBlockZ());
+                choix[0].getBlockX(), choix[0].getBlockZ(),
+                choix[1].getBlockX(), choix[1].getBlockZ());
     }
 }

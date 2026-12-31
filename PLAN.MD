@@ -26,6 +26,7 @@ decidees avec l'utilisateur et le plan de construction.
 ### Map
 - Map **custom deja construite**, le plugin ne genere rien
 - Les bases sont definies par commande : selection de 2 coins -> `/fk setbase <equipe>`
+- Une base est delimitee en X et Z seulement, sur toute la hauteur du monde
 - Spawn par equipe : `/fk setspawn <equipe>`
 
 ### Protections
@@ -40,7 +41,7 @@ decidees avec l'utilisateur et le plan de construction.
 - Les **explosions TNT/creeper cassent les blocs normalement** -> seule maniere d'entrer chez l'ennemi
 - **Briquet et seau de lave autorises** (pour allumer la TNT)
 - Pas de muraille generee par le plugin, pas de chute de murs : les joueurs construisent la leur
-- Pas de protection de coffres
+- Coffres, portes, leviers, fours, etc. utilisables par tout le monde. Seul le lit ennemi est refuse
 
 ### Objectif
 - Trouver la **salle des coffres** ennemie (coffres caches librement dans la base)
@@ -114,10 +115,10 @@ commande `/fk` avec sous-commandes et autocompletion, sauvegarde de l'etat sur d
 
 ### Etape 3 — Regions de base
 Outil de selection (hache en bois, clic gauche/droit = coin 1/2), `/fk setbase <equipe>`,
-`/fk base list`, `/fk base tp <equipe>`, persistance des cuboides, affichage des limites en particules.
+`/fk base list`, `/fk base tp <equipe>`, persistance des zones, affichage des limites en particules.
 
 **Test :** selectionner une zone, `/fk setbase rouge`, `/fk base list` montre les coordonnees,
-les particules dessinent le cube.
+les particules dessinent le contour.
 
 ### Etape 4 — Spawns & lancement
 `/fk setspawn <equipe>`, `/fk start` (tp chacun chez soi + temps a 0 + etat EN_COURS), `/fk stop`.
@@ -139,7 +140,7 @@ Idem pour chaque palier.
 
 ### Etape 7 — Protections (gros morceau)
 Appliquer la table de verite ci-dessus. Les explosions cassent partout. Briquet et seau de lave
-autorises. Autres interactions bloquees chez l'ennemi.
+autorises. Interactions libres chez l'ennemi, sauf le lit.
 
 **Test :** joueur rouge dans la base bleue — casser : refuse avec message ; poser de la terre : refuse ;
 poser de la TNT au jour 5 : refuse ; au jour 6 : accepte ; l'allumer au briquet : explosion,

@@ -32,7 +32,7 @@ public class PartieTest {
     @Test
     public void toutEstRelu() throws Exception {
         partie.affecter(joueur, "rouge");
-        partie.setZone("rouge", new Zone("world", 0, 60, 0, 10, 70, 10));
+        partie.setZone("rouge", new Zone("world", 0, 0, 10, 10));
         partie.setSpawn("rouge", new Spawn("world", 5.5, 61, 5.5, 90, 10));
         partie.setEtat(Partie.Etat.EN_COURS);
         partie.setJour(4);
@@ -43,7 +43,7 @@ public class PartieTest {
         assertEquals(Partie.Etat.EN_COURS, relue.getEtat());
         assertEquals(4, relue.getJour());
         assertEquals("rouge", relue.equipeDe(joueur));
-        assertEquals("0 60 0 -> 10 70 10 (world)", relue.getZone("rouge").toString());
+        assertEquals("x 0 à 10, z 0 à 10 (world)", relue.getZone("rouge").toString());
         Spawn spawn = relue.getSpawn("rouge");
         assertEquals("world", spawn.monde);
         assertEquals(5.5, spawn.x, 0);
@@ -78,17 +78,17 @@ public class PartieTest {
 
     @Test
     public void baseALaPosition() {
-        partie.setZone("rouge", new Zone("world", 0, 60, 0, 10, 70, 10));
-        partie.setZone("bleu", new Zone("world", 20, 60, 0, 30, 70, 10));
-        assertEquals("rouge", partie.baseEn("world", 10, 65, 10));
-        assertEquals("bleu", partie.baseEn("world", 20, 65, 10));
-        assertNull(partie.baseEn("world", 15, 65, 10));
+        partie.setZone("rouge", new Zone("world", 0, 0, 10, 10));
+        partie.setZone("bleu", new Zone("world", 20, 0, 30, 10));
+        assertEquals("rouge", partie.baseEn("world", 10, 10));
+        assertEquals("bleu", partie.baseEn("world", 20, 10));
+        assertNull(partie.baseEn("world", 15, 10));
     }
 
     @Test
     public void chevauchementIgnoreSaPropreBase() {
-        partie.setZone("rouge", new Zone("world", 0, 60, 0, 10, 70, 10));
-        Zone agrandie = new Zone("world", 0, 60, 0, 15, 70, 15);
+        partie.setZone("rouge", new Zone("world", 0, 0, 10, 10));
+        Zone agrandie = new Zone("world", 0, 0, 15, 15);
         assertNull(partie.baseChevauchee("rouge", agrandie));
         assertEquals("rouge", partie.baseChevauchee("bleu", agrandie));
     }

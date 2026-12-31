@@ -126,7 +126,7 @@ public class FallenKingdoms extends JavaPlugin {
     }
 
     public String baseEn(Block bloc) {
-        return partie.baseEn(bloc.getWorld().getName(), bloc.getX(), bloc.getY(), bloc.getZ());
+        return partie.baseEn(bloc.getWorld().getName(), bloc.getX(), bloc.getZ());
     }
 
     public boolean estActive(Phase phase) {

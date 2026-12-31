@@ -30,14 +30,15 @@ public final class Contour {
 
     private static void dessiner(Player joueur, Zone zone) {
         int[] xs = {zone.minX, zone.maxX + 1};
-        int[] ys = {zone.minY, zone.maxY + 1};
+        int sol = joueur.getLocation().getBlockY();
+        int[] ys = {sol, sol + 4};
         int[] zs = {zone.minZ, zone.maxZ + 1};
         for (int i = 0; i < 2; i++) {
             for (int j = 0; j < 2; j++) {
                 for (int x = xs[0]; x <= xs[1]; x++) {
                     point(joueur, x, ys[i], zs[j]);
                 }
-                for (int y = ys[0]; y <= ys[1]; y++) {
+                for (int y = sol - 10; y <= sol + 20; y++) {
                     point(joueur, xs[i], y, zs[j]);
                 }
                 for (int z = zs[0]; z <= zs[1]; z++) {

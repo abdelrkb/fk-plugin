@@ -98,48 +98,8 @@ public class Protections implements Listener {
         }
         event.setUseInteractedBlock(Event.Result.DENY);
         event.setUseItemInHand(Event.Result.ALLOW);
-        if (!marche && !event.isBlockInHand() && estUtilisable(event.getClickedBlock().getType())) {
+        if (!event.isBlockInHand() && event.getClickedBlock().getType() == Material.BED_BLOCK) {
             plugin.getMessages().envoyer(joueur, "interagir-interdit", "equipe", plugin.nomDeBase(base));
-        }
-    }
-
-    private boolean estUtilisable(Material material) {
-        switch (material) {
-            case LEVER:
-            case STONE_BUTTON:
-            case WOOD_BUTTON:
-            case WOODEN_DOOR:
-            case SPRUCE_DOOR:
-            case BIRCH_DOOR:
-            case JUNGLE_DOOR:
-            case ACACIA_DOOR:
-            case DARK_OAK_DOOR:
-            case TRAP_DOOR:
-            case FENCE_GATE:
-            case SPRUCE_FENCE_GATE:
-            case BIRCH_FENCE_GATE:
-            case JUNGLE_FENCE_GATE:
-            case ACACIA_FENCE_GATE:
-            case DARK_OAK_FENCE_GATE:
-            case WORKBENCH:
-            case FURNACE:
-            case BURNING_FURNACE:
-            case ANVIL:
-            case ENCHANTMENT_TABLE:
-            case BREWING_STAND:
-            case ENDER_CHEST:
-            case HOPPER:
-            case DISPENSER:
-            case DROPPER:
-            case BEACON:
-            case BED_BLOCK:
-            case DIODE_BLOCK_OFF:
-            case DIODE_BLOCK_ON:
-            case REDSTONE_COMPARATOR_OFF:
-            case REDSTONE_COMPARATOR_ON:
-                return true;
-            default:
-                return false;
         }
     }
 

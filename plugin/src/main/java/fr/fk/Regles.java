@@ -23,8 +23,6 @@ public final class Regles {
 
     public static boolean peutInteragir(Material bloc, String equipe, String base) {
         return peutCasser(equipe, base)
-                || bloc == Material.CHEST
-                || bloc == Material.TRAPPED_CHEST
-                || bloc == Material.TNT;
+                || bloc != Material.BED_BLOCK && bloc != Material.SOIL;
     }
 }
