@@ -1,5 +1,6 @@
 package fr.fk;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 
@@ -11,13 +12,23 @@ public class Messages {
         this.plugin = plugin;
     }
 
-    public void envoyer(CommandSender cible, String cle, String... variables) {
-        String prefixe = plugin.getConfig().getString("prefixe");
-        String texte = plugin.getConfig().getString("messages." + cle);
-        texte = ChatColor.translateAlternateColorCodes('&', prefixe + texte);
+    public String texte(String cle, Object... variables) {
+        String texte = ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("messages." + cle));
         for (int i = 0; i < variables.length; i += 2) {
-            texte = texte.replace("{" + variables[i] + "}", variables[i + 1]);
+            texte = texte.replace("{" + variables[i] + "}", String.valueOf(variables[i + 1]));
         }
-        cible.sendMessage(texte);
+        return texte;
+    }
+
+    public void envoyer(CommandSender cible, String cle, Object... variables) {
+        cible.sendMessage(prefixe() + texte(cle, variables));
+    }
+
+    public void diffuser(String cle, Object... variables) {
+        Bukkit.broadcastMessage(prefixe() + texte(cle, variables));
+    }
+
+    private String prefixe() {
+        return ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("prefixe"));
     }
 }

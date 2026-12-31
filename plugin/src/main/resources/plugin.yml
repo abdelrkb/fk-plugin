@@ -2,6 +2,7 @@ name: FK
 version: ${project.version}
 main: fr.fk.FallenKingdoms
 description: Fallen Kingdoms
+softdepend: [Multiverse-Core]
 commands:
   fk:
     description: Commande principale du Fallen Kingdoms
