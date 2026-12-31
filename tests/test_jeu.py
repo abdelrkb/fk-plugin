@@ -401,9 +401,49 @@ class Partie(Scenario):
 
     def test_15b_autocompletion(self):
         vrai(self.r1.completer('/fk ') == {'aide', 'infos'}, self.r1.suggestions)
-        vrai({'start', 'setbase', 'team', 'setday'} <= self.admin.completer('/fk '), self.admin.suggestions)
+        vrai({'start', 'restart', 'setbase', 'team', 'setday'} <= self.admin.completer('/fk '), self.admin.suggestions)
         vrai(self.admin.completer('/fk team set Rouge1 ') == {'rouge', 'bleu', 'vert', 'jaune'}, self.admin.suggestions)
         vrai(self.admin.completer('/fk setbase b') == {'bleu'}, self.admin.suggestions)
+
+    def test_15c_restart(self):
+        vide = '{Inventory:[],EnderItems:[],XpLevel:0}'
+        self.r1.dire('/fk restart confirmer', 'pas la permission')
+        self.s.cmd('minecraft:clear Rouge1')
+        self.s.cmd('replaceitem entity Rouge1 slot.hotbar.0 dirt 5')
+        self.s.cmd('replaceitem entity Rouge1 slot.armor.chest iron_chestplate')
+        self.s.cmd('replaceitem entity Rouge1 slot.enderchest.0 diamond 3')
+        self.s.cmd('minecraft:xp 10L Rouge1')
+        self.s.cmd('minecraft:effect Rouge1 1 600 0')
+        self.s.cmd('replaceitem entity Rouge2 slot.hotbar.0 dirt 5')
+        self.s.cmd('testfor Rouge2 {Inventory:[{Slot:0b}]}', 'Found Rouge2')
+        self.r2.quitter()
+        self.tp(self.r1, 15.5, 4, 15.5)
+
+        self.s.cmd('fk restart', '/fk restart confirmer')
+        self.s.cmd('testfor Rouge1 {XpLevel:10,Inventory:[{Slot:0b},{Slot:102b}],EnderItems:[{Slot:0b}]}', 'Found Rouge1')
+        self.s.cmd('fk infos', 'Jour 6 - Assaut')
+
+        self.s.cmd('fk restart confirmer', 'La partie commence')
+        self.r1.attendre(lambda: abs(self.r1.pos[0] - 5.5) < .1, 'tp base rouge')
+        self.s.cmd('fk infos', 'Jour 1 - ')
+        self.s.cmd(f'testfor Rouge1 {vide}', 'Found Rouge1')
+        self.s.cmd('testfor Rouge1 {ActiveEffects:[{Id:1b}]}', 'did not match')
+        self.s.cmd('fk team list', r'Rouge \(2\) : Rouge1, Rouge2')
+        self.s.cmd('fk base list', 'x 20 à 30, z 0 à 10')
+
+        self.r2 = Bot('Rouge2', self.port)
+        self.r2.attendre(lambda: abs(self.r2.pos[0] - 5.5) < .1, 'tp au retour')
+        self.s.cmd(f'testfor Rouge2 {vide}', 'Found Rouge2')
+
+        self.s.cmd('minecraft:kill Rouge1')
+        self.r1.attendre(lambda: self.r1.vie <= 0, 'mort')
+        self.s.cmd('fk restart confirmer', 'La partie commence')
+        self.r1.attendre(lambda: self.r1.vie == 20 and abs(self.r1.pos[0] - 5.5) < .1, 'mort relancé')
+        self.s.cmd('minecraft:kill Rouge1')
+        self.r1.attendre(lambda: self.r1.vie <= 0, 'mort')
+        self.r1.reapparaitre()
+        self.r1.attendre(lambda: self.r1.vie == 20 and self.au_spawn_du_monde(self.r1), 'lit oublié')
+        self.jour(6)
 
     def test_16_redemarrage(self):
         erreurs = self.s.erreurs()

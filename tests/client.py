@@ -271,6 +271,10 @@ class Bot:
             time.sleep(.03)
         raise AssertionError(f'{self.nom} : {quoi} (chat : {self.chat[-4:]}, vie {self.vie}, position {self.pos}, déconnecté {self.ferme})')
 
+    def quitter(self):
+        self.sock.shutdown(socket.SHUT_RDWR)
+        self.attendre(lambda: self.ferme, 'déconnexion')
+
     def oublier(self):
         self.chat.clear()
         self.titres.clear()

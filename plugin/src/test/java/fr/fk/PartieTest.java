@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.util.UUID;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -64,6 +65,17 @@ public class PartieTest {
     public void etatInconnuRefuse() throws Exception {
         Files.write(fichier.toPath(), "etat: FINI\n".getBytes());
         partie.charger();
+    }
+
+    @Test
+    public void remiseAZeroDesAbsentsEstGardee() throws Exception {
+        partie.marquerARemettreAZero(joueur);
+        partie.sauvegarder();
+
+        Partie relue = new Partie(fichier);
+        relue.charger();
+        assertTrue(relue.consommerRemiseAZero(joueur));
+        assertFalse(relue.consommerRemiseAZero(joueur));
     }
 
     @Test
